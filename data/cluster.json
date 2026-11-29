@@ -1,93 +1,13 @@
 {
-  "timestamp": "2026-11-29T22:45:30Z",
-  "collected_on": "winterfell",
-  "nodes": [
-    {
-      "name": "winterfell",
-      "role": "control-plane",
-      "status": "True",
-      "version": "v1.36.3+k3s1",
-      "age": "152d"
-    },
-    {
-      "name": "worker01",
-      "role": "worker",
-      "status": "True",
-      "version": "v1.36.2+k3s1",
-      "age": "132d"
-    },
-    {
-      "name": "worker02",
-      "role": "worker",
-      "status": "True",
-      "version": "v1.36.3+k3s1",
-      "age": "98d"
-    },
-    {
-      "name": "worker03",
-      "role": "worker",
-      "status": "True",
-      "version": "v1.36.3+k3s1",
-      "age": "100d"
-    }
-  ],
-  "resource_usage": {
-    "winterfell": {
-      "cpu_percent": 8,
-      "cpu_millicores": 332,
-      "mem_percent": 63,
-      "mem_mib": 4961,
-      "disk_percent": 39,
-      "disk_usb": 7,
-      "temp_c": 34.563,
-      "load1": 0.52,
-      "uptime_s": 54222,
-      "pods": 16
-    },
-    "worker01": {
-      "cpu_percent": 2,
-      "cpu_millicores": 103,
-      "mem_percent": 38,
-      "mem_mib": 346,
-      "disk_percent": 51,
-      "disk_usb": null,
-      "temp_c": 46.251,
-      "load1": 0.36,
-      "uptime_s": 54219,
-      "pods": 3
-    },
-    "worker02": {
-      "cpu_percent": 2,
-      "cpu_millicores": 80,
-      "mem_percent": 41,
-      "mem_mib": 373,
-      "disk_percent": 50,
-      "disk_usb": null,
-      "temp_c": 54.043,
-      "load1": 0.14,
-      "uptime_s": 54219,
-      "pods": 2
-    },
-    "worker03": {
-      "cpu_percent": 1,
-      "cpu_millicores": 55,
-      "mem_percent": 41,
-      "mem_mib": 770,
-      "disk_percent": 58,
-      "disk_usb": null,
-      "temp_c": 56.478,
-      "load1": 0.00,
-      "uptime_s": 54227,
-      "pods": 2
-    }
-  },
+  "timestamp": "2026-11-29T23:00:33Z",
+  "collector_error": "Kubernetes API Server (192.168.178.210:6443) unreachable (TCP)",
+  "nodes": [],
+  "resource_usage": {},
   "pods": {
-    "total": 4,
-    "running": 23,
+    "total": 0,
+    "running": 0,
     "pending": 0
   },
-  "namespaces": 10,
-  "deployments": 16,
-  "services": 26,
-  "source": "winterfell-k3s-cluster"
+  "namespaces": null,
+  "deployments": null
 }
