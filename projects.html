@@ -32,13 +32,14 @@
             <main>
                 <h1>/projects</h1>
                 <div class="subtitle cursor">
-                    homelab, automation &amp; coding projects
+                    go tools for kubernetes, born in the homelab
                 </div>
 
+                <!-- k8s Projects -->
                 <section>
                     <div class="section-header">
-                        <span>ls -la ~/projects</span>
-                        <span class="right">Last updated: November 2026</span>
+                        <span>ls ~/go-tools/k8s/*</span>
+                        <span class="right">Last updated: December 2026</span>
                     </div>
 
                     <div class="project-grid">
@@ -59,14 +60,41 @@
                                 with visible per-check weights.
                             </div>
                             <div class="project-meta">
-                                <span><i class="ic ic-cpu" role="img" aria-label="Multi-arch releases"></i> amd64 + arm64 releases</span>
+                                <span><i class="ic ic-cpu" role="img" aria-label="Multi-arch releases"></i> amd64 + arm64</span>
+                                <img src="https://img.shields.io/github/v/release/mrtoadie/go-clustercheck?style=flat-square&amp;color=58a6ff" alt="go-clustercheck latest release" loading="lazy" />
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/go-clustercheck" title="go-clustercheck @ GitHub" aria-label="go-clustercheck @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                                <a href="#why-clustercheck" title="Jump to the why section">↳ why?</a>
                             </div>
                         </div>
 
-                        <!-- Featured: Velero -->
+                        <!-- Featured: go-kubediff -->
+                        <div class="project-card featured">
+                            <div class="project-header">
+                                <div class="project-name">go-kubediff</div>
+                                <div class="project-tags">
+                                    <span class="tag">Go</span>
+                                    <span class="tag">Kubernetes</span>
+                                    <span class="tag">Snapshots</span>
+                                </div>
+                            </div>
+                            <div class="project-desc">
+                                Cluster state as comparable snapshots: capture deployments, services,
+                                configmaps and more per context, export as <code>JSON</code> and <code>Markdown</code> —
+                                then diff two snapshots to see exactly what changed between two points in time.
+                            </div>
+                            <div class="project-meta">
+                                <span><i class="ic ic-go" role="img" aria-label="Go"></i> snapshot + diff</span>
+                                <img src="https://img.shields.io/github/v/release/mrtoadie/go-kubediff?style=flat-square&amp;color=58a6ff" alt="go-kubediff latest release" loading="lazy" />
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/mrtoadie/go-kubediff" title="go-kubediff @ GitHub" aria-label="go-kubediff @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                                <a href="#why-kubediff" title="Jump to the why section">↳ why?</a>
+                            </div>
+                        </div>
+
+                        <!-- Featured: go-velero-manager -->
                         <div class="project-card featured">
                             <div class="project-header">
                                 <div class="project-name">go-velero-manager</div>
@@ -83,15 +111,51 @@
                                 for a native CLI experience.
                             </div>
                             <div class="project-meta">
-                                <span><i class="ic ic-disk" role="img" aria-label="MinIO S3"></i> MinIO S3</span>
+                                <span><i class="ic ic-disk" role="img" aria-label="MinIO S3"></i> MinIO S3 · Huh TUI</span>
+                                <img src="https://img.shields.io/github/v/release/mrtoadie/go-velero-manager?style=flat-square&amp;color=58a6ff" alt="go-velero-manager latest release" loading="lazy" />
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/go-velero-manager" title="go-velero-manager @ GitHub" aria-label="go-velero-manager @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                                <a href="#why-velero-manager" title="Jump to the why section">↳ why?</a>
                             </div>
                         </div>
 
-                        <!-- Featured: go-check-cert -->
-                        <div class="project-card featured">
+                        <!-- go-kubecontext-switcher -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <div class="project-name">go-kubecontext-switcher</div>
+                                <div class="project-tags">
+                                    <span class="tag">Go</span>
+                                    <span class="tag">kubectl</span>
+                                    <span class="tag">TUI</span>
+                                </div>
+                            </div>
+                            <div class="project-desc">
+                                Interactive kubecontext switcher built with Charm Huh and a custom theme:
+                                list, pick and jump between cluster contexts without editing
+                                <code>kubeconfig</code> by hand. Also available as the AUR package
+                                <code>kubecontext</code>.
+                            </div>
+                            <div class="project-meta">
+                                <span><i class="ic ic-go" role="img" aria-label="Go"></i> Huh TUI · AUR</span>
+                                <img src="https://img.shields.io/github/v/release/mrtoadie/go-kubecontext-switcher?style=flat-square&amp;color=58a6ff" alt="go-kubecontext-switcher latest release" loading="lazy" />
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/mrtoadie/go-kubecontext-switcher" title="go-kubecontext-switcher @ GitHub" aria-label="go-kubecontext-switcher @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="section-header">
+                        <span>ls -la ~/projects</span>
+                        <span class="right">homelab &amp; automation</span>
+                    </div>
+
+                    <div class="project-grid">
+                        <!-- go-check-cert -->
+                        <div class="project-card">
                             <div class="project-header">
                                 <div class="project-name">go-check-cert</div>
                                 <div class="project-tags">
@@ -105,6 +169,7 @@
                             </div>
                             <div class="project-meta">
                                 <span><i class="ic ic-go" role="img" aria-label="Go"></i> Go</span>
+                                <img src="https://img.shields.io/github/v/release/mrtoadie/go-check-cert?style=flat-square&amp;color=58a6ff" alt="go-check-cert latest release" loading="lazy" />
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/go-check-cert" title="go-check-cert @ GitHub" aria-label="go-check-cert @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
@@ -128,6 +193,7 @@
                             </div>
                             <div class="project-meta">
                                 <span><i class="ic ic-server" role="img" aria-label="KVM-VMs"></i> KVM-VMs</span>
+                                <img src="https://img.shields.io/github/v/release/mrtoadie/kvm-configurator?style=flat-square&amp;color=58a6ff" alt="kvm-configurator latest release" loading="lazy" />
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/kvm-configurator" title="kvm-configurator @ GitHub" aria-label="kvm-configurator @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
@@ -154,6 +220,7 @@
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/lab/tree/main/homelab/homelab-collector" title="homelab-collector @ GitHub" aria-label="homelab-collector @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                                <a href="#why-collector" title="Jump to the why section">↳ why?</a>
                             </div>
                         </div>
 
@@ -176,6 +243,7 @@
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/lab/tree/main/homelab/infra/watcher-pi-zero/dynacat" title="dynacat-watcher @ GitHub" aria-label="dynacat-watcher @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                                <a href="#why-podman" title="Jump to the why section">↳ why?</a>
                             </div>
                         </div>
 
@@ -202,6 +270,7 @@
                             </div>
                             <div class="project-links">
                                 <a href="https://github.com/mrtoadie/mrtoadie.github.io" title="mrtoadie.github.io @ GitHub" aria-label="mrtoadie.github.io @ GitHub" target="_blank" rel="noopener noreferrer">→ GitHub</a>
+                                <a href="#why-collector" title="Jump to the why section">↳ why?</a>
                             </div>
                         </div>
 
@@ -222,11 +291,12 @@
                         </div>
                     </div>
                 </section>
-                <!-- Why? Section -->
-                <section>
+
+                <!-- Why? Section: go-clustercheck -->
+                <section id="why-clustercheck">
                     <div class="section-header">
                         <span>git diff 900-lines-of-bash..go</span>
-                        <span class="right">Go · Refactoring</span>
+                        <span class="right"><a href="#top" title="Back to top">↑ top</a></span>
                     </div>
                     <div class="hw-note">
                         <strong>Why was go-clustercheck rewritten from Bash?</strong><br>
@@ -242,10 +312,30 @@
                             on the Raspberry Pi nodes.
                     </div>
                 </section>
-                <section>
+
+                <!-- Why? Section: go-kubediff -->
+                <section id="why-kubediff">
+                    <div class="section-header">
+                        <span>diff --no-index snap-old.json snap-new.json</span>
+                        <span class="right"><a href="#top" title="Back to top">↑ top</a></span>
+                    </div>
+                    <div class="hw-note">
+                        <strong>Why go-kubediff?</strong><br>
+                            <code>kubectl get</code> shows the present, but not the past. When something
+                            breaks, the interesting question is not <em>what</em> the cluster looks like now —
+                            it is <em>what changed since the last time it worked</em>. go-kubediff captures
+                            the cluster state per context as a timestamped snapshot (<code>JSON</code> to diff,
+                            <code>Markdown</code> to read), stored locally in the working directory. Two
+                            snapshots and one command later, the diff shows exactly which deployments,
+                            services or configmaps drifted — no etcd wizardry, no monitoring stack required.
+                    </div>
+                </section>
+
+                <!-- Why? Section: Podman -->
+                <section id="why-podman">
                     <div class="section-header">
                         <span>podman info | grep -i why</span>
-                        <span class="right">Raspberry Pi Zero 2W · 512 MB RAM</span>
+                        <span class="right"><a href="#top" title="Back to top">↑ top</a></span>
                     </div>
                     <div class="hw-note">
                         <strong>Why use Podman rather than Docker for Dynacat?</strong><br>
@@ -256,10 +346,12 @@
                             Pi Zero, every megabyte counts. There’s still enough headroom to run <code>Caddy</code> and <code>Unbound</code> on the Zero as well.
                     </div>
                 </section>
-                <section>
+
+                <!-- Why? Section: go-velero-manager -->
+                <section id="why-velero-manager">
                     <div class="section-header">
                         <span>velero backup create --help</span>
-                        <span class="right">Go</span>
+                        <span class="right"><a href="#top" title="Back to top">↑ top</a></span>
                     </div>
                     <div class="hw-note">
                         <strong>Why go-velero-manager?</strong><br>
@@ -272,10 +364,12 @@
                             not like an app in the terminal.
                     </div>
                 </section>
-                <section>
+
+                <!-- Why? Section: homelab-collector -->
+                <section id="why-collector">
                     <div class="section-header">
                         <span>git push origin cluster.json</span>
-                        <span class="right">Bash · GitHub API</span>
+                        <span class="right"><a href="#top" title="Back to top">↑ top</a></span>
                     </div>
                     <div class="hw-note">
                         <strong>Why does the Collector publish via GitHub?</strong><br>
