@@ -30,10 +30,10 @@
                     noteTextColor: '#e6edf3',
                     noteBorderColor: '#30363d',
                     // --- flowchart ---
-                    primaryColor: '#161b22',        // node fill (wie actorBkg)
-                    primaryBorderColor: '#58a6ff',  // node border (wie actorBorder)
+                    primaryColor: '#161b22',
+                    primaryBorderColor: '#58a6ff',
                     primaryTextColor: '#e6edf3',
-                    lineColor: '#58a6ff',           // pfeile
+                    lineColor: '#58a6ff',
                     edgeLabelBackground: '#0d1117',
                     clusterBkg: '#21262d',
                     clusterBorder: '#30363d',
@@ -45,70 +45,42 @@
         </script>
     </head>
     <body>
-        <div class="container">
-            <header>
-                <div class="term-title">
-                    <span>~/homelab</span>
-                    <span class="path">· k3s cluster</span>
-                </div>
-                <nav class="top">
+
+        <div class="topbar">
+            <div class="inner">
+                <div class="path">~/homelab <b>· k3s cluster</b></div>
+                <span id="feed-badge" class="feed-badge">
+                    <span class="dot"></span>LIVE
+                </span>
+                <nav class="tabs">
                     <a href="index.html" class="active">/homelab</a>
                     <a href="projects.html">/projects</a>
                     <a href="skills.html">/skills</a>
                     <a href="incidents.html">/incidents</a>
                 </nav>
-                <span id="feed-badge" class="feed-badge">
-                  <span class="dot"></span>LIVE
-                </span>
                 <div class="dots">
                     <div class="dot dotleft"></div>
                     <div class="dot dotmiddle"></div>
                     <div class="dot dotright"></div>
                 </div>
-            </header>
-
-            <main>
-            <h1>/homelab</h1>
-            <div class="subtitle cursor">
-                k3s on Raspberry Pi · self-hosted, self-broken, self-fixed
             </div>
-            <section id="hero" class="hero">
-              <div class="hero-intro">
-                <h2>Cloud Engineer by day,<br>cluster operator by night.</h2>
-                <p>
-                  I'm MrToadie — a Microsoft 365 Cloud Engineer professionally, and at home I
-                  run a four-node Kubernetes (k3s) homelab on Raspberry Pis. Everything on
-                  this page is fed by real data from that cluster. If a node goes down,
-                  you'll see it here before I do.
-                </p>
-              </div>
-
-              <div class="hero-projects" id="projects">
-                <h2><span>/featured projects</span></h2>
-                <div class="hero-repo-grid">
-
-                  <a class="hero-repo-card" href="https://github.com/mrtoadie/go-velero-manager" target="_blank" rel="noopener">
-                    <span class="hero-repo-name">go-velero-manager</span>
-                    <span class="hero-repo-desc">Interactive CLI for Velero backup management on k3s — list, create and delete backups and schedules, built with Go and Charm Huh.</span>
-                    <span class="hero-repo-tag">Go · Kubernetes</span>
-                  </a>
-
-                  <a class="hero-repo-card" href="https://github.com/mrtoadie/go-check-cert" target="_blank" rel="noopener">
-                    <span class="hero-repo-name">go-check-cert</span>
-                    <span class="hero-repo-desc">Small Go utility for TLS certificate validation — checks expiry, chain trust and SANs from the command line.</span>
-                    <span class="hero-repo-tag">Go · TLS</span>
-                  </a>
-
-                  <a class="hero-repo-card" href="https://github.com/mrtoadie/kvm-configurator" target="_blank" rel="noopener">
-                    <span class="hero-repo-name">kvm-configurator</span>
-                    <span class="hero-repo-desc">Helper tooling for standing up and configuring KVM virtual machines on Linux hosts.</span>
-                    <span class="hero-repo-tag">Go · KVM</span>
-                  </a>
-
+        </div>
+        <div class="wrap">
+            <main>
+                <h1><span class="slash">/</span>homelab</h1>
+                <div class="subtitle cursor">
+                    k3s on Raspberry Pi · self-hosted, self-broken, self-fixed
                 </div>
-                <p class="hero-repo-more"><a href="https://github.com/mrtoadie" target="_blank" rel="noopener">→ See all repositories →</a></p>
-              </div>
-            </section>
+                <section id="hero" class="hero">
+                    <div class="hero-intro">
+                        <h2>Cloud Engineer by day,<br>cluster operator by night.</h2>
+                        <p>
+                            I run a four-node k3s homelab on Raspberry Pis — everything
+                            on this page is fed by live data from that cluster. If a node
+                            goes down, you'll see it here before I do.
+                        </p>
+                    </div>
+                </section>
                 <h2><span>/k3s cluster</span></h2>
                 <section>
                     <div class="section-header">
@@ -163,15 +135,16 @@
                 <section>
                     <div class="section-header">
                         <span>curl -s data/cluster.json | jq '.timestamp'</span>
-                        <span class="right">refresh: every 5 m</span>
                     </div>
 
                     <div class="hw-note">
                         <strong>Where does the dashboard get its data?</strong>
-                        No server, no database — this is a static site. A collector on the control-plane node queries the cluster via kubectl
-                        (nodes, pods, deployments and resource usage via kubectl top) and polls each node's host stats (disk, temperature, load, uptime) over SSH — then pushes a single JSON file to this repository
-                        through the GitHub API, every 5 minutes. Your browser fetches it and
-                        renders the cards above. If the cluster goes down, the external watcher flags the feed and the page switches to bundled demo data — the banner tells you why and for how long.
+                        A collector on the control-plane node queries the cluster via
+                        kubectl and polls each node's host stats over SSH, then pushes a
+                        single <code>cluster.json</code> to this repository via the GitHub API
+                        every 5 minutes. No server, no database — the browser fetches the
+                        file and renders the cards. If the cluster dies, the watcher flags
+                        the feed and the page switches to demo data.
                         <a href="projects.html">→ More about the pipeline</a>
                     </div>
 
@@ -204,7 +177,6 @@
                 <section>
                     <div class="section-header">
                         <span>systemctl status watcher-heartbeat.timer</span>
-                        <span class="right">Night's Watch</span>
                     </div>
                     <div id="watcher-card"></div>
                 </section>
@@ -213,7 +185,6 @@
                 <section>
                     <div class="section-header">
                         <span>ls -la /rack</span>
-                        <span class="right">Last updated: November 2026</span>
                     </div>
                     <div class="photo-grid">
                         <figure class="photo">
@@ -263,13 +234,18 @@
                     </div>
                     <!-- Notes -->
                     <div class="hw-note">
-                        <strong>Why use an extra USB-SSD?</strong><br>
-                        SD cards are designed for read-heavy workloads, not for continuous writing. Kubernetes writes continuously to its database (etcd) — precisely the kind of usage that causes SD cards to become corrupted. That is why all data is stored on a USB SSD using XFS. The SD card only hosts the operating system; it does not contain any cluster or workload data.
+                        <strong>Why a USB-SSD?</strong><br>
+                        SD cards are built for reads; etcd writes continuously — exactly
+                        the workload that corrupts them. All cluster and workload data
+                        lives on a USB SSD formatted XFS. The SD card holds only the OS.
                     </div>
 
                     <div class="hw-note">
-                        <strong>Why use Raspberry Pis instead of a home server?</strong><br>
-                        Because distributed systems merely reveal distributed problems. A single server teaches you Linux; four nodes force you to think about scheduling, networking, quorum and storage decisions — all issues that arise on a daily basis in a production Kubernetes environment. And the cluster isn’t static: nodes can be added or removed at any time, and the next expansion phase is already planned — additional control-plane nodes to ensure the cluster can withstand a node failure without downtime (high availability).
+                        <strong>Why Pis instead of a home server?</strong><br>
+                        A single server teaches you Linux; four nodes force the questions
+                        production asks daily — scheduling, networking, quorum, storage.
+                        Nodes can be added or removed at any time; the next expansion
+                        (additional control-plane nodes for HA) is already planned.
                     </div>
                 </section>
                 <!-- Hardware -->
@@ -277,7 +253,6 @@
                 <section>
                     <div class="section-header">
                         <span>cat inventory.json | jq</span>
-                        <span class="right">Last updated: November 2026</span>
                     </div>
 
                     <table class="hw-table">
@@ -368,15 +343,13 @@
                 <section>
                     <div class="section-header">
                         <span>whois toadie | grep -i contact</span>
-                        <span class="right">no forms, no trackers</span>
                     </div>
                     <div class="hw-note">
-                        <strong>Want to get in touch?</strong><br>
-                        No contact form, no newsletter — the fastest route is GitHub:
-                        <a href="https://github.com/mrtoadie" target="_blank" rel="noopener noreferrer">→ my profile</a>.
-                        Feedback, questions or idle chatter about k3s on Raspberry Pis:
-                        <a href="https://github.com/mrtoadie/mrtoadie.github.io/discussions" target="_blank" rel="noopener noreferrer">→ Discussions</a> on this site's repo —
-                        or just open an issue if something looks broken.
+                        Fastest route is GitHub:
+                        <a href="https://github.com/mrtoadie" target="_blank" rel="noopener noreferrer">→ my profile</a> ·
+                        feedback and questions via
+                        <a href="https://github.com/mrtoadie/mrtoadie.github.io/discussions" target="_blank" rel="noopener noreferrer">→ Discussions</a> —
+                        or open an issue if something looks broken.
                     </div>
                 </section>
             </main>

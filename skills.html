@@ -10,13 +10,10 @@
         <link rel="icon" href="assets/favico.png" sizes="48x48" />
     </head>
     <body>
-        <div class="container">
-            <header>
-                <div class="term-title">
-                    <span>~/skills</span>
-                    <span class="path">· whoami</span>
-                </div>
-                <nav class="top">
+        <div class="topbar">
+            <div class="inner">
+                <div class="path">~/skills <b>· whoami</b></div>
+                <nav class="tabs">
                     <a href="index.html">/homelab</a>
                     <a href="projects.html">/projects</a>
                     <a href="skills.html" class="active">/skills</a>
@@ -27,9 +24,12 @@
                     <div class="dot dotmiddle"></div>
                     <div class="dot dotright"></div>
                 </div>
-            </header>
+            </div>
+        </div>
+
+        <div class="wrap">
             <main>
-                <h1>/skills</h1>
+                <h1><span class="slash">/</span>skills</h1>
                 <div class="subtitle cursor">
                     what I run · what I build · what I break and fix
                 </div>
@@ -39,12 +39,10 @@
                         <span>cat README.md</span>
                     </div>
                     <p class="intro-text">
-                        Computing since the Intel 386 era. Cloud engineer with a Microsoft 365 background by day,
-                        Linux and open-source homelab operator by night. The
-                        homelab is not a hobby farm — it is where I practice
-                        the same problems production environments face:
-                        scheduling, storage, backup strategy, monitoring and
-                        incident recovery, just on Raspberry Pis and a
+                        Computing since the Intel 386 era. Cloud engineer with a
+                        Microsoft 365 background by day, Linux and open-source
+                        homelab operator by night — the homelab is where I practice
+                        the problems production faces, just on Raspberry Pis and a
                         tighter power budget.
                     </p>
                 </section>
@@ -58,52 +56,45 @@
                         <div class="skill-row">
                             <div class="skill-name">Kubernetes / k3s</div>
                             <div class="skill-evidence">
-                                4-node production-style cluster on Raspberry
-                                Pi: workloads, ingress, RBAC, ServiceAccounts,
-                                Pod Security Standards, PDBs, Node Affinity
+                                4-node production-style cluster: workloads, ingress,
+                                RBAC, Pod Security Standards, PDBs, Node Affinity
                                 <a href="index.html">→ /homelab</a>
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">Helm</div>
                             <div class="skill-evidence">
-                                kube-prometheus-stack deployment, custom
-                                ServiceMonitors, template debugging (float64
-                                timestamp comparisons included)
+                                kube-prometheus-stack, custom ServiceMonitors,
+                                template debugging
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">Velero</div>
                             <div class="skill-evidence">
-                                Backup schedules, retention policies, tested
-                                restores, MinIO as S3 target
+                                Backup schedules, retention, tested restores,
+                                MinIO as S3 target
                                 <a href="projects.html">→ velero-manager</a>
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">Ansible</div>
                             <div class="skill-evidence">
-                                Playbooks for cross-node package
-                                synchronization, fleet fact collection,
-                                Galaxy collection management
+                                Cross-node package sync, fleet fact collection,
+                                maintenance automation
                             </div>
                         </div>
                         <div class="skill-row">
-                            <div class="skill-name">
-                                Docker &amp; Podman
-                            </div>
+                            <div class="skill-name">Docker &amp; Podman</div>
                             <div class="skill-evidence">
                                 Compose stacks, buildx multi-platform builds,
-                                static Go binaries in containers, rootless
-                                Podman evaluation on constrained hardware
+                                rootless Podman on constrained hardware
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">TLS &amp; Ingress</div>
                             <div class="skill-evidence">
-                                Traefik ingress, cert-manager
-                                ClusterIssuers, internal CA vs. public CA
-                                decisions for *.local domains
+                                Traefik, cert-manager ClusterIssuers, internal CA
+                                for *.local domains
                             </div>
                         </div>
                     </div>
@@ -118,22 +109,17 @@
                         <div class="skill-row">
                             <div class="skill-name">Go &amp; Bash</div>
                             <div class="skill-evidence">
-                                From one-off scripts to shipped tools: interactive CLIs
-                                (backup manager, cert checker, QEMU configurator) in Go,
-                                orchestrated by production-grade Bash — SSH fleets, jq
-                                pipelines, GitHub API automation, systemd timers. The
-                                pipeline feeding this site's dashboard is Bash-driven
+                                Shipped CLI tools in Go, orchestrated by
+                                production-grade Bash — SSH fleets, jq pipelines,
+                                GitHub API automation, systemd timers
                                 <a href="projects.html">→ projects</a>
                             </div>
                         </div>
                         <div class="skill-row">
-                            <div class="skill-name">
-                                HTML / CSS / JavaScript
-                            </div>
+                            <div class="skill-name">HTML / CSS / JavaScript</div>
                             <div class="skill-evidence">
-                                This site: zero frameworks, vanilla JS,
-                                responsive dark theme, live GitHub Pages
-                                dashboard fed by API-pushed JSON
+                                This site: zero frameworks, vanilla JS, live
+                                GitHub Pages dashboard fed by API-pushed JSON
                                 <a href="index.html">→ /homelab</a>
                             </div>
                         </div>
@@ -141,8 +127,7 @@
                             <div class="skill-name">Git</div>
                             <div class="skill-evidence">
                                 Multi-provider workflow (GitHub, Codeberg,
-                                Forgejo), history rewriting with
-                                git-filter-repo, secret scanning response
+                                Forgejo), history rewriting with git-filter-repo
                             </div>
                         </div>
                     </div>
@@ -157,22 +142,22 @@
                         <div class="skill-row">
                             <div class="skill-name">Arch Linux</div>
                             <div class="skill-evidence">
-                                Daily driver for years — rolling release, kernel pinning after regressions, pacman surgery when needed
+                                Daily driver — rolling release, kernel pinning
+                                after regressions, pacman surgery when needed
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">Raspberry Pi OS</div>
                             <div class="skill-evidence">
-                                All cluster nodes, from /boot overlays to
-                                cgroup memory settings for Kubernetes
+                                All cluster nodes — /boot overlays, cgroup memory
+                                settings for Kubernetes
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">NixOS</div>
                             <div class="skill-evidence">
-                                Declarative configuration evaluation, ARM
-                                image deployment, immutable-OS comparison
-                                studies
+                                Declarative configuration, ARM image deployment,
+                                immutable-OS comparison
                             </div>
                         </div>
                     </div>
@@ -187,42 +172,27 @@
                         <div class="skill-row">
                             <div class="skill-name">KVM / QEMU / libvirt</div>
                             <div class="skill-evidence">
-                                VM lab for evaluation and testing: NixOS trials,
-                                distro comparisons, cluster experiments — snapshot,
-                                try, roll back, no production touched
+                                VM lab for evaluation — snapshot, try, roll back,
+                                no production touched
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">Windows Server</div>
                             <div class="skill-evidence">
-                                On-prem experience from AD/DS, DNS/DHCP to classic
-                                file services — the ground floor under the M365 cloud
-                                world I work in daily
+                                On-prem from AD/DS, DNS/DHCP to file services —
+                                the ground floor under the M365 cloud world
                             </div>
                         </div>
                         <div class="skill-row">
                             <div class="skill-name">Ubuntu Server</div>
                             <div class="skill-evidence">
-                                Classic bare-metal Linux servers running NFS shares, backups and monitoring (Zabbix) — in a previous on-prem role, looking after the company's IT infrastructure.
+                                Bare-metal NFS shares, backups and monitoring
+                                (Zabbix) in a previous on-prem role
                             </div>
                         </div>
                     </div>
                 </section>
-                <!-- Professional background -->
-                <h2><span>/day job</span></h2>
-                <section>
-                    <div class="section-header">
-                        <span>whoami --work</span>
-                    </div>
-                    <p class="intro-text">
-                        By day I work as a cloud engineer in the Microsoft 365
-                        ecosystem. The homelab is deliberately the opposite
-                        stack — and that combination is the point: I know
-                        both the managed-cloud world and what happens
-                        underneath it.
-                    </p>
-                </section>
-                <!-- Software -->
+                <!-- Software & tools -->
                 <h2 id="software"><span>/software & tools</span></h2>
                 <section>
                     <div class="section-header">
@@ -233,42 +203,40 @@
                         <div class="tool-card">
                             <div class="tool-name">Traefik</div>
                             <div class="tool-desc">
-                                Ingress controller for all internal services
-                                (grafana.local, forgejo.local)
+                                Ingress for all internal services
                             </div>
                             <div class="tool-reason">
-                                "The default one supplied with k3s — has been running smoothly since day one."
+                                "The k3s default — running smoothly since day one."
                             </div>
                         </div>
                         <div class="tool-card">
                             <div class="tool-name">cert-manager</div>
                             <div class="tool-desc">
                                 TLS certificates for internal services
-                                (grafana.local, forgejo.local)
                             </div>
                             <div class="tool-reason">
-                                "Configured without Helm charts — ClusterIssuers supply the
-                                Traefik ingresses with certificates, so internal cluster
-                                traffic is encrypted as well."
+                                "ClusterIssuers without Helm charts — internal traffic
+                                is encrypted as well."
                             </div>
                         </div>
                         <div class="tool-card">
                             <div class="tool-name">Unbound</div>
                             <div class="tool-desc">
-                                Recursive DNS resolver on a Raspberry Pi Zero
+                                Recursive DNS resolver on the Pi Zero
                             </div>
                             <div class="tool-reason">
-                                "The existing router does not allow custom DNS entries.
-                                Unbound resolves *.local to cluster IPs."
+                                "The router allows no custom DNS — Unbound resolves
+                                *.local to cluster IPs."
                             </div>
                         </div>
                         <div class="tool-card">
                             <div class="tool-name">Caddy</div>
                             <div class="tool-desc">
-                                Reverse Proxy on a Raspberry Pi Zero (Dynacat exposure)
+                                Reverse proxy on the Pi Zero
                             </div>
                             <div class="tool-reason">
-                                "For local domains such as watcher.local, Caddy uses self-signed certificates. This is very resource-efficient and perfect for a Pi Zero."
+                                "Self-signed certificates for watcher.local — very
+                                resource-efficient on a Pi Zero."
                             </div>
                         </div>
                     </div>
@@ -278,30 +246,30 @@
                         <div class="tool-card">
                             <div class="tool-name">Prometheus + Grafana</div>
                             <div class="tool-desc">
-                                Node Exporter, kube-state-metrics, custom
-                                ServiceMonitors
+                                kube-prometheus-stack, custom ServiceMonitors
                             </div>
                             <div class="tool-reason">
-                                "kube-prometheus-stack deployed via Helm. Custom dashboards for Velero metrics."
+                                "Custom dashboards for Velero metrics."
                             </div>
                         </div>
                         <div class="tool-card">
                             <div class="tool-name">Dynacat</div>
                             <div class="tool-desc">
-                                Dashboard on Raspberry Pi Zero (Podman)
+                                Dashboard on the Pi Zero (Podman)
                             </div>
                             <div class="tool-reason">
-                                "A lightweight yet highly customisable dashboard.
-                                Node metrics are transmitted via an agent."
+                                "Lightweight and highly customisable — node metrics
+                                via agent."
                             </div>
                         </div>
                         <div class="tool-card">
                             <div class="tool-name">Watcher Heartbeat</div>
                             <div class="tool-desc">
-                                Lightweight liveness signal from the Pi Zero
+                                Liveness signal from the Pi Zero
                             </div>
                             <div class="tool-reason">
-                                "Custom heartbeat script — pushes an uptime heartbeat to GitHub every 15 minutes."
+                                "Custom script — uptime heartbeat to GitHub every
+                                15 minutes."
                             </div>
                         </div>
                     </div>
@@ -311,19 +279,20 @@
                         <div class="tool-card">
                             <div class="tool-name">Forgejo</div>
                             <div class="tool-desc">
-                                Git Hosting
+                                Local git hosting
                             </div>
                             <div class="tool-reason">
-                                "Forgejo for local, private repositories and backups for GitHub / Codeberg."
+                                "Private repositories and mirrors for GitHub /
+                                Codeberg."
                             </div>
                         </div>
                         <div class="tool-card">
                             <div class="tool-name">Ansible</div>
                             <div class="tool-desc">
-                                Playbooks / Configuration Management
+                                Configuration management
                             </div>
                             <div class="tool-reason">
-                                "System updates, synchronising Git repositories, analyses and maintenance."
+                                "Updates, repository sync, analyses and maintenance."
                             </div>
                         </div>
                     </div>
@@ -333,12 +302,11 @@
                         <div class="tool-card">
                             <div class="tool-name">Velero + MinIO</div>
                             <div class="tool-desc">
-                                Kubernetes backup/restore to a local
-                                S3-compatible destination
+                                Cluster backup/restore to local S3
                             </div>
                             <div class="tool-reason">
-                                "Backup of metadata and PVs. Restore tested.
-                                MinIO is running in Docker on a desktop, not in a cluster."
+                                "Metadata and PVs, restore tested. MinIO runs in
+                                Docker on the desktop, not in the cluster."
                             </div>
                         </div>
                         <div class="tool-card">
@@ -347,24 +315,21 @@
                                 Dynamic PersistentVolumes via NFS
                             </div>
                             <div class="tool-reason">
-                                "Instead of <code>local-path</code>: Data is retained when
-                                the <code>pod</code> is rescheduled. Performance is adequate
-                                for small databases."
+                                "Instead of <code>local-path</code>: data survives
+                                rescheduling, fast enough for small databases."
                             </div>
                         </div>
                     </div>
                 </section>
-                <!-- Lessons learned → full stories in the incident log -->
+                <!-- Battle scars → incident log -->
                 <h2><span>/battle scars</span></h2>
                 <section>
                     <div class="section-header">
                         <span>dmesg | grep -i lesson</span>
-                        <span class="right">5 entries and counting</span>
                     </div>
                     <p class="intro-text">
-                        Things that broke and what they taught me — etcd on SD cards,
-                        failing node rejoins, a leaked Kubernetes JWT, Helm type traps
-                        and a split-brain repository. The honest versions live here:
+                        Things that broke and what they taught me — the honest
+                        versions live in the
                         <a href="incidents.html">→ /incident log</a>
                     </p>
                 </section>
