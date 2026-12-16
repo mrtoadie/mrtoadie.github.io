@@ -9,38 +9,41 @@
         <script src="assets/js/lightbox.js" defer></script>
         <script src="assets/js/easter-eggs.js" defer></script>
         <link rel="icon" href="assets/favico.png" sizes="48x48" />
-        <script type="module">
-            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-            mermaid.initialize({
-                startOnLoad: true,
-                theme: 'base',
-                themeVariables: {
-                    background: 'transparent',
-                    // --- sequence diagram ---
-                    actorBkg: '#161b22',
-                    actorBorder: '#58a6ff',
-                    actorTextColor: '#e6edf3',
-                    signalColor: '#e6edf3',
-                    signalTextColor: '#e6edf3',
-                    activationBkgColor: '#21262d',
-                    activationBorderColor: '#58a6ff',
-                    sequenceNumberColor: '#0d1117',
-                    loopTextColor: '#8b949e',
-                    noteBkgColor: '#21262d',
-                    noteTextColor: '#e6edf3',
-                    noteBorderColor: '#30363d',
-                    // --- flowchart ---
-                    primaryColor: '#161b22',
-                    primaryBorderColor: '#58a6ff',
-                    primaryTextColor: '#e6edf3',
-                    lineColor: '#58a6ff',
-                    edgeLabelBackground: '#0d1117',
-                    clusterBkg: '#21262d',
-                    clusterBorder: '#30363d',
-                    tertiaryColor: '#21262d',
-                    tertiaryBorderColor: '#30363d',
-                    tertiaryTextColor: '#e6edf3'
-                }
+        <link rel="icon" href="assets/favico.png" sizes="48x48" />
+        <script src="./assets/vendor/mermaid.tiny.js" defer></script>
+        <script>
+            window.addEventListener('DOMContentLoaded', () => {
+                mermaid.initialize({
+                    startOnLoad: true,
+                    theme: 'base',
+                    themeVariables: {
+                        background: 'transparent',
+                        // --- sequence diagram ---
+                        actorBkg: '#161b22',
+                        actorBorder: '#58a6ff',
+                        actorTextColor: '#e6edf3',
+                        signalColor: '#e6edf3',
+                        signalTextColor: '#e6edf3',
+                        activationBkgColor: '#21262d',
+                        activationBorderColor: '#58a6ff',
+                        sequenceNumberColor: '#0d1117',
+                        loopTextColor: '#8b949e',
+                        noteBkgColor: '#21262d',
+                        noteTextColor: '#e6edf3',
+                        noteBorderColor: '#30363d',
+                        // --- flowchart ---
+                        primaryColor: '#161b22',
+                        primaryBorderColor: '#58a6ff',
+                        primaryTextColor: '#e6edf3',
+                        lineColor: '#58a6ff',
+                        edgeLabelBackground: '#0d1117',
+                        clusterBkg: '#21262d',
+                        clusterBorder: '#30363d',
+                        tertiaryColor: '#21262d',
+                        tertiaryBorderColor: '#30363d',
+                        tertiaryTextColor: '#e6edf3'
+                    }
+                });
             });
         </script>
     </head>
