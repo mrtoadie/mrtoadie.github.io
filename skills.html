@@ -334,11 +334,32 @@
                     <div class="section-header">
                         <span>dmesg | grep -i lesson</span>
                     </div>
-                    <p class="intro-text">
-                        Things that broke and what they taught me — the honest
-                        versions live in the
-                        <a href="incidents.html">→ /incident log</a>
-                    </p>
+                    <div class="skill-list">
+                        <div class="skill-row">
+                            <div class="skill-name">etcd wears out SD cards</div>
+                            <div class="skill-evidence">
+                                Moved cluster state to a USB-SSD before the flash gave up —
+                                zero config change, k3s never noticed.
+                                <a href="incidents.html#inc-002">→ read the postmortem</a>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-name">A JWT in a public repo</div>
+                            <div class="skill-evidence">
+                                GitGuardian flagged a leaked service account token; history
+                                rewritten with git-filter-repo, RBAC narrowed.
+                                <a href="incidents.html#inc-001">→ read the postmortem</a>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-name">Reimage beats archaeology</div>
+                            <div class="skill-evidence">
+                                When node drift outweighs local state, rebuilding is the
+                                cheap fix — as long as cluster state lives elsewhere.
+                                <a href="incidents.html#inc-003">→ read the postmortem</a>
+                            </div>
+                        </div>
+                    </div>
                 </section>
             </main>
             <!-- Footer -->

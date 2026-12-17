@@ -342,7 +342,36 @@ section:last-child {
     color: var(--dim);
     font-weight: 400;
 }
-
+.proof-row {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: -1rem 0 2.5rem;
+}
+.proof-row li a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--dim);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+.proof-row li a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+.proof-row b {
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
 /* ---------- Cluster overview ---------- */
 .cluster-caption {
     font-size: 0.78rem;
