@@ -176,7 +176,7 @@ a:hover {
     flex-wrap: wrap;
 }
 .topbar .path {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--dim);
     flex: none;
     padding-bottom: 0.75rem; /* sits on the tab baseline */
@@ -190,7 +190,7 @@ a:hover {
     display: flex;
     gap: 0.25rem;
     margin-left: auto; /* right-aligned next to the dots */
-    font-size: 0.85rem;
+    font-size: 0.95rem;
 }
 .topbar .tabs a {
     display: block;
@@ -221,7 +221,7 @@ a:hover {
     display: flex;
     gap: 7px;
     flex: none;
-    padding-bottom: 0.75rem; /* tab baseline */
+    align-self: center;
 }
 .topbar .dot {
     width: 12px;
@@ -1249,7 +1249,7 @@ footer {
 .incident-body p {
     font-size: 0.9rem;
     color: var(--dim);
-    line-height: 1.65;
+    line-height: 1.75;
     margin: 0 0 0.6rem;
 }
 .incident-body ul {
@@ -1259,7 +1259,7 @@ footer {
 .incident-body li {
     font-size: 0.9rem;
     color: var(--dim);
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .status-resolved {
@@ -1319,12 +1319,10 @@ footer {
     /* row 2: one row of four equal pills — grid, cannot wrap */
     .topbar .tabs {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr)); /* statt 1fr */
-        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         order: 1;
         flex-basis: 100%;
         margin-left: 0;
-        display: grid;
         gap: 0.45rem;
         padding-bottom: 0.6rem;
         font-size: 0.8rem;
