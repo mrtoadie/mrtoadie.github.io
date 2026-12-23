@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T18:10:11Z",
+  "timestamp": "2026-12-23T18:15:11Z",
   "collected_on": "winterfell",
   "nodes": [
     {
@@ -19,7 +19,7 @@
     {
       "name": "worker02",
       "role": "worker",
-      "status": "True",
+      "status": "Unknown",
       "version": "v1.36.3+k3s1",
       "age": "122d"
     },
@@ -33,51 +33,51 @@
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 11,
-      "cpu_millicores": 454,
-      "mem_percent": 60,
-      "mem_mib": 4725,
+      "cpu_percent": 12,
+      "cpu_millicores": 484,
+      "mem_percent": 61,
+      "mem_mib": 4780,
       "disk_percent": 40,
       "disk_usb": 6,
       "temp_c": 36.511,
-      "load1": 1.42,
-      "uptime_s": 36457,
+      "load1": 0.48,
+      "uptime_s": 36757,
       "pods": 16
     },
     "worker01": {
       "cpu_percent": 2,
-      "cpu_millicores": 89,
+      "cpu_millicores": 93,
       "mem_percent": 39,
-      "mem_mib": 355,
+      "mem_mib": 354,
       "disk_percent": 52,
       "disk_usb": null,
       "temp_c": 48.686,
       "load1": 0.00,
-      "uptime_s": 36458,
+      "uptime_s": 36759,
       "pods": 2
     },
     "worker02": {
-      "cpu_percent": 2,
-      "cpu_millicores": 90,
-      "mem_percent": 39,
-      "mem_mib": 358,
-      "disk_percent": 51,
+      "cpu_percent": null,
+      "cpu_millicores": null,
+      "mem_percent": null,
+      "mem_mib": null,
+      "disk_percent": null,
       "disk_usb": null,
-      "temp_c": 55.017,
-      "load1": 0.31,
-      "uptime_s": 36459,
+      "temp_c": null,
+      "load1": null,
+      "uptime_s": null,
       "pods": 2
     },
     "worker03": {
       "cpu_percent": 2,
-      "cpu_millicores": 95,
+      "cpu_millicores": 99,
       "mem_percent": 31,
-      "mem_mib": 577,
+      "mem_mib": 579,
       "disk_percent": 62,
       "disk_usb": null,
-      "temp_c": 58.426,
-      "load1": 0.03,
-      "uptime_s": 36463,
+      "temp_c": 58.913,
+      "load1": 0.24,
+      "uptime_s": 36772,
       "pods": 3
     }
   },
