@@ -57,6 +57,7 @@
                         <a href="#inc-003">003 — Node rejoins fail: tokens, drift, reimaging</a>
                         <a href="#inc-004">004 — Helm type trap: float64 vs. int</a>
                         <a href="#inc-005">005 — Split-brain repository: two writers, one repo</a>
+                        <a href="#inc-006">006 — The API server that advertised two dead IPs</a>
                     </nav>
                 </section>
                 <!-- Incident 001 -->
@@ -285,6 +286,73 @@
                             </p>
                         </div>
                     </details>
+                </article>
+                <!-- Incident 006 -->
+                <article class="incident" id="inc-006">
+                  <details class="incident-details">
+                    <summary>
+                      <h2>006 — The API server that advertised two dead IPs</h2>
+                      <p class="incident-meta">
+                        <span class="tag">k3s</span>
+                        <span class="meta-item">12/2026</span>
+                        <span class="meta-item status resolved">resolved</span>
+                        <span class="meta-item hint">details</span>
+                      </p>
+                    </summary>
+
+                    <div class="incident-body">
+                      <h3>What happened</h3>
+                      <p>
+                        On Christmas evening every Velero backup started failing — <code>Failed</code> with zero
+                        errors and zero warnings. The Velero pod had restarted 67 times, and
+                        <code>failureReason</code> said the unglamorous
+                        <code>dial tcp 10.43.0.1:443: connect: no route to host</code>. Velero itself was innocent:
+                        the cluster's own API Service path was broken. <code>kubectl get endpoints kubernetes</code>
+                        listed three addresses for a single API server — <code>.210</code>, <code>.211</code> and
+                        <code>.96</code>. The last two are ghosts of an <code>eth0</code> that has not carried a
+                        packet in months.
+                      </p>
+
+                      <h3>Diagnosis</h3>
+                      <p>
+                        <code>kube-proxy</code> DNATs the ClusterIP <code>10.43.0.1</code> onto the endpoints, so with
+                        two dead entries out of three, two of every three internal API calls ended in
+                        <code>no route to host</code>. My local <code>kubectl</code> goes straight to
+                        <code>.210:6443</code> and was fine the whole evening — a different path than the pods, which
+                        is why it took a while to see. Setting <code>node-ip</code> and <code>advertise-address</code>
+                        in <code>/etc/rancher/k3s/config.yaml</code> changed nothing, and neither did deleting both
+                        the Endpoints object and its EndpointSlice: the reconciler wrote the same three IPs back
+                        within seconds. The addresses were not being discovered, they were stored — stale apiserver
+                        records in the kine/SQLite datastore, while nodes, ConfigMaps and Leases all looked clean.
+                      </p>
+
+                      <h3>Fix</h3>
+                      <ul>
+                        <li>Pinned the Velero deployment to the node IP with
+                          <code>KUBERNETES_SERVICE_HOST=192.168.178.210</code> and
+                          <code>KUBERNETES_SERVICE_PORT=6443</code>, bypassing the Service VIP entirely. Restarts
+                          dropped to zero and stayed there; kept deliberately.</li>
+                        <li>Removed the stale apiserver entries from the kine store — k3s stopped, a copy of
+                          <code>state.db</code> taken first, only the affected keys touched as deleted revisions.</li>
+                        <li>Made <code>node-ip</code> and <code>advertise-address</code> permanent in
+                          <code>config.yaml</code>, so an interface change cannot quietly rediscover the wrong
+                          address.</li>
+                        <li>Dropped 28 leftover Longhorn CRDs from an uninstalled operator — while they existed,
+                          <code>kubectl get backup</code> resolved to <code>backups.longhorn.io</code> and answered
+                          "not found" while the Velero backup sat right there.</li>
+                      </ul>
+
+                      <h3>What I learned</h3>
+                      <p>
+                        A <code>Failed</code> backup with zero errors did not fail during the backup — it failed
+                        before the item collector ran, so read <code>failureReason</code>, not the counters. "It
+                        works from my laptop" proves nothing when the pods take a different path. And if you delete a
+                        reconciled object and it comes back identical, the problem is state, not discovery: check
+                        what is stored, not what is configured. A database row from two network changes ago can
+                        outlive every correct flag.
+                      </p>
+                    </div>
+                  </details>
                 </article>
             </main>
             <!-- Footer -->
