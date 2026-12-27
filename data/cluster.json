@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T10:30:03Z",
+  "timestamp": "2026-12-27T10:35:15Z",
   "collected_on": "winterfell",
   "nodes": [
     {
@@ -34,50 +34,50 @@
   "resource_usage": {
     "winterfell": {
       "cpu_percent": 11,
-      "cpu_millicores": 469,
+      "cpu_millicores": 457,
       "mem_percent": 57,
-      "mem_mib": 4489,
+      "mem_mib": 4459,
       "disk_percent": 40,
       "disk_usb": 7,
-      "temp_c": 37.485,
-      "load1": 0.22,
-      "uptime_s": 10492,
+      "temp_c": 36.024,
+      "load1": 0.35,
+      "uptime_s": 10805,
       "pods": 16
     },
     "worker01": {
       "cpu_percent": 2,
-      "cpu_millicores": 113,
+      "cpu_millicores": 90,
       "mem_percent": 51,
-      "mem_mib": 468,
+      "mem_mib": 467,
       "disk_percent": 54,
       "disk_usb": null,
       "temp_c": 52.582,
-      "load1": 0.05,
-      "uptime_s": 10493,
+      "load1": 0.18,
+      "uptime_s": 10806,
       "pods": 4
     },
     "worker02": {
-      "cpu_percent": 2,
-      "cpu_millicores": 97,
+      "cpu_percent": 1,
+      "cpu_millicores": 73,
       "mem_percent": 36,
       "mem_mib": 327,
       "disk_percent": 51,
       "disk_usb": null,
-      "temp_c": 59.887,
-      "load1": 0.00,
-      "uptime_s": 10494,
+      "temp_c": 58.913,
+      "load1": 0.07,
+      "uptime_s": 10807,
       "pods": 3
     },
     "worker03": {
       "cpu_percent": 1,
-      "cpu_millicores": 60,
+      "cpu_millicores": 59,
       "mem_percent": 41,
-      "mem_mib": 762,
+      "mem_mib": 763,
       "disk_percent": 66,
       "disk_usb": null,
-      "temp_c": 61.348,
-      "load1": 0.00,
-      "uptime_s": 10498,
+      "temp_c": 61.835,
+      "load1": 0.05,
+      "uptime_s": 10811,
       "pods": 2
     }
   },
