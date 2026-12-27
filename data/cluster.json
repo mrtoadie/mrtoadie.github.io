@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T19:30:35Z",
+  "timestamp": "2026-12-27T19:35:43Z",
   "collected_on": "winterfell",
   "nodes": [
     {
@@ -14,7 +14,7 @@
       "role": "worker",
       "status": "True",
       "version": "v1.36.2+k3s1",
-      "age": "159d"
+      "age": "160d"
     },
     {
       "name": "worker02",
@@ -33,51 +33,51 @@
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 8,
-      "cpu_millicores": 348,
-      "mem_percent": 55,
-      "mem_mib": 4337,
+      "cpu_percent": 7,
+      "cpu_millicores": 317,
+      "mem_percent": 56,
+      "mem_mib": 4444,
       "disk_percent": 40,
       "disk_usb": 6,
-      "temp_c": 37.485,
-      "load1": 0.50,
-      "uptime_s": 42924,
+      "temp_c": 38.946,
+      "load1": 0.26,
+      "uptime_s": 43233,
       "pods": 15
     },
     "worker01": {
-      "cpu_percent": 1,
-      "cpu_millicores": 69,
+      "cpu_percent": 2,
+      "cpu_millicores": 90,
       "mem_percent": 51,
       "mem_mib": 462,
       "disk_percent": 54,
       "disk_usb": null,
-      "temp_c": 51.608,
-      "load1": 0.13,
-      "uptime_s": 42925,
+      "temp_c": 52.095,
+      "load1": 0.25,
+      "uptime_s": 43235,
       "pods": 4
     },
     "worker02": {
-      "cpu_percent": 1,
-      "cpu_millicores": 79,
-      "mem_percent": 36,
-      "mem_mib": 332,
+      "cpu_percent": 2,
+      "cpu_millicores": 87,
+      "mem_percent": 37,
+      "mem_mib": 335,
       "disk_percent": 51,
       "disk_usb": null,
-      "temp_c": 58.426,
-      "load1": 0.40,
-      "uptime_s": 42926,
+      "temp_c": 58.913,
+      "load1": 0.00,
+      "uptime_s": 43240,
       "pods": 3
     },
     "worker03": {
       "cpu_percent": 2,
-      "cpu_millicores": 80,
+      "cpu_millicores": 90,
       "mem_percent": 34,
-      "mem_mib": 637,
+      "mem_mib": 633,
       "disk_percent": 67,
       "disk_usb": null,
-      "temp_c": 63.783,
-      "load1": 0.15,
-      "uptime_s": 42930,
+      "temp_c": 62.809,
+      "load1": 0.21,
+      "uptime_s": 43244,
       "pods": 3
     }
   },
