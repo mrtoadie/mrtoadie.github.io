@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T07:36:10Z",
+  "timestamp": "2026-12-27T07:40:15Z",
   "collected_on": "winterfell",
   "nodes": [
     {
@@ -26,64 +26,64 @@
     {
       "name": "worker03",
       "role": "worker",
-      "status": "Unknown",
+      "status": "True",
       "version": "v1.36.3+k3s1",
       "age": "127d"
     }
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
-      "disk_percent": 39,
+      "cpu_percent": 8,
+      "cpu_millicores": 350,
+      "mem_percent": 55,
+      "mem_mib": 4362,
+      "disk_percent": 40,
       "disk_usb": 7,
-      "temp_c": 37.485,
-      "load1": 8.05,
-      "uptime_s": 61,
+      "temp_c": 31.641,
+      "load1": 0.69,
+      "uptime_s": 305,
       "pods": 16
     },
     "worker01": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
+      "cpu_percent": 2,
+      "cpu_millicores": 91,
+      "mem_percent": 45,
+      "mem_mib": 415,
       "disk_percent": 54,
       "disk_usb": null,
-      "temp_c": 29.693,
-      "load1": 0.96,
-      "uptime_s": 63,
+      "temp_c": 36.998,
+      "load1": 0.15,
+      "uptime_s": 306,
       "pods": 4
     },
     "worker02": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
+      "cpu_percent": 2,
+      "cpu_millicores": 90,
+      "mem_percent": 38,
+      "mem_mib": 344,
       "disk_percent": 51,
       "disk_usb": null,
-      "temp_c": 30.18,
-      "load1": 0.73,
-      "uptime_s": 63,
+      "temp_c": 41.381,
+      "load1": 0.22,
+      "uptime_s": 307,
       "pods": 3
     },
     "worker03": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
+      "cpu_percent": 1,
+      "cpu_millicores": 50,
+      "mem_percent": 42,
+      "mem_mib": 780,
       "disk_percent": 66,
       "disk_usb": null,
-      "temp_c": 31.641,
-      "load1": 0.90,
-      "uptime_s": 67,
-      "pods": 5
+      "temp_c": 42.842,
+      "load1": 0.08,
+      "uptime_s": 311,
+      "pods": 2
     }
   },
   "pods": {
     "total": 4,
-    "running": 28,
+    "running": 25,
     "pending": 0
   },
   "namespaces": 12,
