@@ -1136,16 +1136,6 @@ pre.mermaid:not([data-processed]) {
     }
 }
 
-.pill.is-demo {
-    color: var(--muted);
-    border-color: var(--border);
-    opacity: 0.8;
-}
-.pill .muted {
-    color: var(--muted);
-    font-weight: 400;
-}
-
 .feed-badge.stale {
     color: #d29922;
     border-color: #d29922;
