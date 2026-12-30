@@ -26,13 +26,23 @@
   var REFRESH_MS = 5 * 60 * 1000; // poll interval
   var WATCHER_MAX_AGE_MS = 30 * 60 * 1000; // two missed heartbeats = offline
 
+  /* collect.sh runs every 5 minutes; three missed runs means the feed is
+     no longer being refreshed even though the file itself is readable. */
+  var FEED_MAX_AGE_MS = 20 * 60 * 1000;
+
   /* Static spec line for the watcher card. The cluster nodes show
      specs in the hardware table on the index page instead. */
   var WATCHER_SPECS = ["Raspberry Pi Zero 2W · 512 MB RAM"];
 
+  /* Timestamp of the last rendering that actually came from the cluster,
+     used for the tooltip on the hero pill across reloads. */
+  var lastLiveIso = null;
+
   /* Data contract for data/cluster.json:
      {
        timestamp: "2026-10-24T08:12:00Z",
+       collector_error: null | "…",   <- set by watch-cluster.sh / collect.sh
+       last_success: "…",             <- last time real node data arrived
        nodes: [{ name, role, status, version, age }],
        resource_usage: { "<node>": {
          cpu_percent, cpu_millicores,
@@ -42,8 +52,7 @@
          temp_c, load1, uptime_s, pods
        }},
        pods: { total, running, pending },
-       namespaces, deployments, services,
-       collector_error  <- set when collect.sh could not reach the API
+       namespaces, deployments, services
      }
      The watcher feed (data/watcher.json) carries host, timestamp, uptime_s. */
 
@@ -104,6 +113,13 @@
     if (s < 3600) return Math.floor(s / 60) + " m";
     if (s < 86400) return Math.floor(s / 3600) + " h";
     return d.toLocaleDateString("en-GB");
+  }
+
+  /* ISO timestamp -> local "dd.mm. HH:MM" for tooltips. */
+  function stamp(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return "";
+    return d.toLocaleString();
   }
 
   /* Mask-icon span; decorative, hence aria-hidden. */
@@ -198,17 +214,56 @@
 
   /* 4. Renderers */
 
-  /* -------- LIVE / DEMO DATA badge in the top bar --------
-     feedNote (optional) goes into the title attribute, so hovering
-     shows the failure reason even when the banner is scrolled away. */
-  function setFeedBadge(isDemo, feedNote) {
+  /* -------- LIVE / STALE / DEMO DATA badge in the top bar --------
+     mode: "live" | "stale" | "demo". feedNote (optional) goes into the
+     title attribute, so hovering shows the failure reason even when the
+     banner is scrolled away. */
+  function setFeedBadge(mode, feedNote) {
     var el = document.getElementById("feed-badge");
     if (!el) return;
-    el.className = "feed-badge " + (isDemo ? "demo" : "live");
-    el.innerHTML =
-      '<span class="dot"></span>' + (isDemo ? "DEMO DATA" : "LIVE");
+    var label =
+      mode === "demo" ? "DEMO DATA" : mode === "stale" ? "STALE DATA" : "LIVE";
+    el.className = "feed-badge " + mode;
+    el.innerHTML = '<span class="dot"></span>' + label;
     el.title = feedNote || "";
   }
+
+  /* -------- Status-dependent chrome outside the dashboard section --------
+     Two places contradict the dashboard when it falls back to demo data:
+     the "4 nodes live" pill in the hero and the sentence promising that
+     everything is live. The pill is switched here; the sentence is static
+     HTML and lives in index.html. */
+  function setHeroPill(mode) {
+    var pill = document.getElementById("pill-nodes");
+    /* Fallback: the first proof pill that mentions "nodes live", so the
+       page works without touching index.html. */
+    if (!pill) {
+      var candidates = document.querySelectorAll(
+        ".proof-row li, .hero-pills li",
+      );
+      for (var i = 0; i < candidates.length; i++) {
+        if (/nodes?\s+live/i.test(candidates[i].textContent || "")) {
+          pill = candidates[i];
+          break;
+        }
+      }
+    }
+    if (!pill) return;
+
+    pill.classList.toggle("is-demo", mode === "demo");
+    pill.classList.toggle("is-stale", mode === "stale");
+    pill.innerHTML =
+      "<b>4</b> nodes " +
+      (mode === "demo"
+        ? '<span class="muted">(demo)</span>'
+        : mode === "stale"
+          ? '<span class="muted">(last known)</span>'
+          : "live");
+    pill.title = lastLiveIso
+      ? "last live data: " + stamp(lastLiveIso)
+      : "no live cluster data available";
+  }
+
   /* -------- Gauge ring (cluster overview only) --------
      The overview shows the state of the WHOLE cluster at a glance,
      the node cards below carry the precise per-node values — hence
@@ -304,15 +359,20 @@
 
   /* -------- Cluster overview: one tile per metric, matching the
      stats row above. Rings = cluster at a glance, bars = per-node
-     precision in the cards below. */
-  function clusterCard(t, readyCount, totalCount) {
+     precision in the cards below.
+     The caption carries "(demo)" / "(stale)" so the numbers below can
+     never be read as the current cluster state. */
+  function clusterCard(t, readyCount, totalCount, mode) {
+    var suffix =
+      mode === "demo" ? " (demo)" : mode === "stale" ? " (last known)" : "";
     var caption =
       "Cluster Overview — average across " +
       readyCount +
       " ready node" +
       (readyCount === 1 ? "" : "s") +
       " of " +
-      totalCount;
+      totalCount +
+      suffix;
     return (
       '<p class="cluster-caption">' +
       caption +
@@ -529,7 +589,9 @@
    *  5. Render & load
    * ================================================================ */
 
-  function render(d, isDemo, feedNote) {
+  /* mode: "live" | "stale" | "demo" */
+  function render(d, mode, feedNote) {
+    var isDemo = mode === "demo";
     var nodes = Array.isArray(d.nodes) ? d.nodes : [];
     var pods = d.pods || {};
     var usage = d.resource_usage || {};
@@ -563,7 +625,7 @@
     /* Cluster overview card: how loaded the cluster is */
     var clusterEl = document.getElementById("cluster-overview");
     if (clusterEl) {
-      clusterEl.innerHTML = clusterCard(totals, ready, nodes.length);
+      clusterEl.innerHTML = clusterCard(totals, ready, nodes.length, mode);
     }
 
     /* Per-node cards */
@@ -587,11 +649,12 @@
 
     var note = document.getElementById("demo-note");
     if (note) {
-      note.style.display = isDemo ? "block" : "none";
+      note.style.display = mode === "live" ? "none" : "block";
       if (feedNote) note.textContent = feedNote;
     }
 
-    setFeedBadge(isDemo, feedNote);
+    setFeedBadge(mode, feedNote);
+    setHeroPill(mode);
     renderStorageUsage(d);
   }
 
@@ -602,28 +665,48 @@
         return r.json();
       })
       .then(function (data) {
-        /* Feed written by collect.sh in error mode: collector_error is
-           set and nodes is empty. Treat it exactly like a missing file.
-           The feed timestamp tells the visitor how long the outage has
-           been visible in the feed. */
+        /* Feed written by watch-cluster.sh / collect.sh in error mode:
+           collector_error is set. Treat it exactly like a missing file.
+           last_success (falling back to timestamp for older feeds) tells
+           the visitor how long the outage has been going on. */
         if (data && data.collector_error) {
-          throw new Error(
+          var since = data.last_success || data.timestamp;
+          var err = new Error(
             "collector: " +
               data.collector_error +
               " · no live data since " +
-              ago(data.timestamp),
+              ago(since),
           );
+          err.lastLive = data.last_success || null;
+          throw err;
         }
         if (!data || !Array.isArray(data.nodes) || data.nodes.length === 0) {
           throw new Error("empty feed");
         }
-        render(data, false);
+
+        /* File parses, but nobody has written it for a while: the
+           collector is stuck or nobody restarted it after the cluster
+           came back. Keep the numbers, but stop calling them live. */
+        var age = Date.now() - new Date(data.timestamp).getTime();
+        if (isNaN(age) || age > FEED_MAX_AGE_MS) {
+          lastLiveIso = data.timestamp || null;
+          render(
+            data,
+            "stale",
+            "Feed is stale — last update " + ago(data.timestamp) + " ago",
+          );
+          return;
+        }
+
+        lastLiveIso = data.timestamp;
+        render(data, "live");
       })
       .catch(function (err) {
         console.warn("cluster.json unusable:", err.message);
+        if (err && err.lastLive) lastLiveIso = err.lastLive;
         render(
           DEMO,
-          true,
+          "demo",
           "Live feed unavailable — showing demo data (" + err.message + ")",
         );
       });
