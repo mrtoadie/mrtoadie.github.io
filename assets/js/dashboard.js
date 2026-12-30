@@ -35,7 +35,7 @@
   var WATCHER_SPECS = ["Raspberry Pi Zero 2W · 512 MB RAM"];
 
   /* Timestamp of the last rendering that actually came from the cluster,
-     used for the tooltip on the hero pill across reloads. */
+     used for the tooltip on the hero pill. */
   var lastLiveIso = null;
 
   /* Data contract for data/cluster.json:
@@ -115,7 +115,7 @@
     return d.toLocaleDateString("en-GB");
   }
 
-  /* ISO timestamp -> local "dd.mm. HH:MM" for tooltips. */
+  /* ISO timestamp -> local "dd.mm.yyyy, HH:MM" for tooltips. */
   function stamp(iso) {
     var d = new Date(iso);
     if (!iso || isNaN(d.getTime())) return "";
@@ -228,40 +228,43 @@
     el.title = feedNote || "";
   }
 
-  /* -------- Status-dependent chrome outside the dashboard section --------
-     Two places contradict the dashboard when it falls back to demo data:
-     the "4 nodes live" pill in the hero and the sentence promising that
-     everything is live. The pill is switched here; the sentence is static
-     HTML and lives in index.html. */
+  /* -------- Hero proof pill ("4 nodes live") --------
+     The pill in index.html is <li><a href="#k3s"><b>4</b> nodes live</a></li>.
+     Only the anchor's content is rewritten so the link still jumps to
+     #k3s. Works with or without an id="pill-nodes" on the <li>. */
   function setHeroPill(mode) {
-    var pill = document.getElementById("pill-nodes");
-    /* Fallback: the first proof pill that mentions "nodes live", so the
-       page works without touching index.html. */
-    if (!pill) {
-      var candidates = document.querySelectorAll(
-        ".proof-row li, .hero-pills li",
-      );
+    var li = document.getElementById("pill-nodes");
+    if (!li) {
+      var candidates = document.querySelectorAll(".proof-row li");
       for (var i = 0; i < candidates.length; i++) {
         if (/nodes?\s+live/i.test(candidates[i].textContent || "")) {
-          pill = candidates[i];
+          li = candidates[i];
           break;
         }
       }
     }
-    if (!pill) return;
+    if (!li) return;
 
-    pill.classList.toggle("is-demo", mode === "demo");
-    pill.classList.toggle("is-stale", mode === "stale");
-    pill.innerHTML =
-      "<b>4</b> nodes " +
+    var target = li.querySelector("a") || li;
+    var count = (target.querySelector("b") || {}).textContent || "4";
+
+    li.classList.toggle("is-demo", mode === "demo");
+    li.classList.toggle("is-stale", mode === "stale");
+
+    target.innerHTML =
+      "<b>" +
+      esc(count) +
+      "</b> nodes " +
       (mode === "demo"
         ? '<span class="muted">(demo)</span>'
         : mode === "stale"
           ? '<span class="muted">(last known)</span>'
           : "live");
-    pill.title = lastLiveIso
+
+    var tip = lastLiveIso
       ? "last live data: " + stamp(lastLiveIso)
       : "no live cluster data available";
+    target.title = tip;
   }
 
   /* -------- Gauge ring (cluster overview only) --------
@@ -360,8 +363,8 @@
   /* -------- Cluster overview: one tile per metric, matching the
      stats row above. Rings = cluster at a glance, bars = per-node
      precision in the cards below.
-     The caption carries "(demo)" / "(stale)" so the numbers below can
-     never be read as the current cluster state. */
+     The caption carries "(demo)" / "(last known)" so the numbers
+     below can never be read as the current cluster state. */
   function clusterCard(t, readyCount, totalCount, mode) {
     var suffix =
       mode === "demo" ? " (demo)" : mode === "stale" ? " (last known)" : "";
@@ -591,7 +594,6 @@
 
   /* mode: "live" | "stale" | "demo" */
   function render(d, mode, feedNote) {
-    var isDemo = mode === "demo";
     var nodes = Array.isArray(d.nodes) ? d.nodes : [];
     var pods = d.pods || {};
     var usage = d.resource_usage || {};

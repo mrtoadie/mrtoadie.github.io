@@ -1146,6 +1146,23 @@ pre.mermaid:not([data-processed]) {
     font-weight: 400;
 }
 
+.feed-badge.stale {
+    color: #d29922;
+    border-color: #d29922;
+}
+.feed-badge.stale .dot {
+    background: #d29922;
+}
+
+.proof-row li.is-demo a,
+.proof-row li.is-stale a {
+    opacity: 0.75;
+}
+.proof-row .muted {
+    color: var(--dim);
+    font-weight: 400;
+}
+
 /* ---------- Footer (full width, no box) ---------- */
 footer {
     margin-top: 3rem;
