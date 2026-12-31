@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-31T19:30:07Z",
+  "timestamp": "2026-12-31T19:35:19Z",
   "collected_on": "winterfell",
   "collector_error": null,
-  "last_success": "2026-12-31T19:30:08Z",
+  "last_success": "2026-12-31T19:35:20Z",
   "nodes": [
     {
       "name": "winterfell",
@@ -16,7 +16,7 @@
       "role": "worker",
       "status": "True",
       "version": "v1.36.2+k3s1",
-      "age": "163d"
+      "age": "164d"
     },
     {
       "name": "worker02",
@@ -35,51 +35,51 @@
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 10,
-      "cpu_millicores": 408,
-      "mem_percent": 54,
-      "mem_mib": 4283,
+      "cpu_percent": 14,
+      "cpu_millicores": 595,
+      "mem_percent": 55,
+      "mem_mib": 4368,
       "disk_percent": 40,
       "disk_usb": 6,
       "temp_c": 36.998,
-      "load1": 0.36,
-      "uptime_s": 13538,
+      "load1": 0.31,
+      "uptime_s": 13851,
       "pods": 15
     },
     "worker01": {
       "cpu_percent": 2,
-      "cpu_millicores": 91,
+      "cpu_millicores": 102,
       "mem_percent": 49,
-      "mem_mib": 445,
+      "mem_mib": 444,
       "disk_percent": 56,
       "disk_usb": null,
-      "temp_c": 50.147,
-      "load1": 0.19,
-      "uptime_s": 13540,
+      "temp_c": 50.634,
+      "load1": 0.14,
+      "uptime_s": 13852,
       "pods": 4
     },
     "worker02": {
-      "cpu_percent": 2,
-      "cpu_millicores": 84,
-      "mem_percent": 37,
-      "mem_mib": 341,
+      "cpu_percent": 1,
+      "cpu_millicores": 61,
+      "mem_percent": 38,
+      "mem_mib": 344,
       "disk_percent": 51,
       "disk_usb": null,
-      "temp_c": 56.965,
-      "load1": 0.03,
-      "uptime_s": 13541,
+      "temp_c": 56.478,
+      "load1": 0.05,
+      "uptime_s": 13858,
       "pods": 3
     },
     "worker03": {
-      "cpu_percent": 1,
-      "cpu_millicores": 78,
+      "cpu_percent": 2,
+      "cpu_millicores": 88,
       "mem_percent": 49,
-      "mem_mib": 907,
+      "mem_mib": 906,
       "disk_percent": 67,
       "disk_usb": null,
-      "temp_c": 58.913,
-      "load1": 0.02,
-      "uptime_s": 13545,
+      "temp_c": 60.374,
+      "load1": 0.16,
+      "uptime_s": 13861,
       "pods": 3
     }
   },
