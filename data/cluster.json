@@ -1,8 +1,6 @@
 {
-  "timestamp": "2026-12-30T22:11:40Z",
+  "timestamp": "2026-12-31T15:45:12Z",
   "collected_on": "winterfell",
-  "collector_error": "kubectl could not reach the Kubernetes API (no node data)",
-  "last_success": "2026-12-30T22:05:09Z",
   "nodes": [],
   "resource_usage": {
     "winterfell": {
