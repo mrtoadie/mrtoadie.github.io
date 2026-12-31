@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
   "label": "telemetry",
-  "message": "stale (6m ago)",
-  "color": "red"
+  "message": "15:45 UTC",
+  "color": "green"
 }
