@@ -1,27 +1,27 @@
 {
-  "timestamp": "2026-12-31T22:45:06Z",
-  "collected_on": "winterfell",
-  "collector_error": null,
+  "timestamp": "2026-12-31T23:00:12Z",
+  "collector_error": "Kubernetes API Server (192.168.178.210:6443) unreachable (TCP)",
   "last_success": "2026-12-31T22:45:08Z",
+  "collected_on": "winterfell",
   "nodes": [
     {
       "name": "winterfell",
       "role": "control-plane",
-      "status": "True",
+      "status": "Unknown",
       "version": "v1.36.3+k3s1",
       "age": "184d"
     },
     {
       "name": "worker01",
       "role": "worker",
-      "status": "True",
+      "status": "Unknown",
       "version": "v1.36.2+k3s1",
       "age": "164d"
     },
     {
       "name": "worker02",
       "role": "worker",
-      "status": "True",
+      "status": "Unknown",
       "version": "v1.36.3+k3s1",
       "age": "130d"
     },
