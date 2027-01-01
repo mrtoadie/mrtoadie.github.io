@@ -1,95 +1,66 @@
 {
-  "timestamp": "2026-12-31T23:00:12Z",
-  "collector_error": "Kubernetes API Server (192.168.178.210:6443) unreachable (TCP)",
-  "last_success": "2026-12-31T22:45:08Z",
+  "timestamp": "2026-12-31T22:50:18Z",
   "collected_on": "winterfell",
-  "nodes": [
-    {
-      "name": "winterfell",
-      "role": "control-plane",
-      "status": "Unknown",
-      "version": "v1.36.3+k3s1",
-      "age": "184d"
-    },
-    {
-      "name": "worker01",
-      "role": "worker",
-      "status": "Unknown",
-      "version": "v1.36.2+k3s1",
-      "age": "164d"
-    },
-    {
-      "name": "worker02",
-      "role": "worker",
-      "status": "Unknown",
-      "version": "v1.36.3+k3s1",
-      "age": "130d"
-    },
-    {
-      "name": "worker03",
-      "role": "worker",
-      "status": "Unknown",
-      "version": "v1.36.3+k3s1",
-      "age": "132d"
-    }
-  ],
+  "collector_error": "kubectl could not reach the Kubernetes API (no node data)",
+  "last_success": "2026-12-31T22:45:08Z",
+  "nodes": [],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 11,
-      "cpu_millicores": 459,
-      "mem_percent": 57,
-      "mem_mib": 4516,
-      "disk_percent": 40,
+      "cpu_percent": null,
+      "cpu_millicores": null,
+      "mem_percent": null,
+      "mem_mib": null,
+      "disk_percent": 39,
       "disk_usb": 6,
-      "temp_c": 36.024,
-      "load1": 0.59,
-      "uptime_s": 25238,
-      "pods": 16
+      "temp_c": 32.128,
+      "load1": 0.96,
+      "uptime_s": 40,
+      "pods": null
     },
     "worker01": {
-      "cpu_percent": 1,
-      "cpu_millicores": 79,
-      "mem_percent": 49,
-      "mem_mib": 451,
-      "disk_percent": 56,
+      "cpu_percent": null,
+      "cpu_millicores": null,
+      "mem_percent": null,
+      "mem_mib": null,
+      "disk_percent": 55,
       "disk_usb": null,
-      "temp_c": 50.147,
-      "load1": 0.25,
-      "uptime_s": 25240,
-      "pods": 4
+      "temp_c": 29.206,
+      "load1": 1.02,
+      "uptime_s": 42,
+      "pods": null
     },
     "worker02": {
-      "cpu_percent": 1,
-      "cpu_millicores": 79,
-      "mem_percent": 38,
-      "mem_mib": 346,
-      "disk_percent": 51,
+      "cpu_percent": null,
+      "cpu_millicores": null,
+      "mem_percent": null,
+      "mem_mib": null,
+      "disk_percent": 50,
       "disk_usb": null,
-      "temp_c": 57.939,
-      "load1": 0.00,
-      "uptime_s": 25246,
-      "pods": 3
+      "temp_c": 30.18,
+      "load1": 1.24,
+      "uptime_s": 42,
+      "pods": null
     },
     "worker03": {
       "cpu_percent": null,
       "cpu_millicores": null,
       "mem_percent": null,
       "mem_mib": null,
-      "disk_percent": null,
+      "disk_percent": 67,
       "disk_usb": null,
-      "temp_c": null,
-      "load1": null,
-      "uptime_s": null,
-      "pods": 3
+      "temp_c": 32.615,
+      "load1": 1.23,
+      "uptime_s": 46,
+      "pods": null
     }
   },
   "pods": {
-    "total": 26,
-    "running": 26,
+    "total": 0,
+    "running": 0,
     "pending": 0
   },
-  "namespaces": 12,
-  "deployments": 18,
-  "services": 28,
+  "namespaces": 0,
+  "deployments": 0,
+  "services": 0,
   "source": "winterfell-k3s-cluster"
 }
