@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
   "label": "k3s",
-  "message": "cluster down",
-  "color": "red"
+  "message": "3/4 nodes online",
+  "color": "yellow"
 }
