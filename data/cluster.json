@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T22:50:18Z",
+  "timestamp": "2027-01-01T16:24:31Z",
   "collected_on": "winterfell",
   "collector_error": "kubectl could not reach the Kubernetes API (no node data)",
   "last_success": "2026-12-31T22:45:08Z",
@@ -12,9 +12,9 @@
       "mem_mib": null,
       "disk_percent": 39,
       "disk_usb": 6,
-      "temp_c": 32.128,
-      "load1": 0.96,
-      "uptime_s": 40,
+      "temp_c": 35.05,
+      "load1": 1.61,
+      "uptime_s": 51,
       "pods": null
     },
     "worker01": {
@@ -24,9 +24,9 @@
       "mem_mib": null,
       "disk_percent": 55,
       "disk_usb": null,
-      "temp_c": 29.206,
-      "load1": 1.02,
-      "uptime_s": 42,
+      "temp_c": 30.18,
+      "load1": 0.86,
+      "uptime_s": 53,
       "pods": null
     },
     "worker02": {
@@ -36,9 +36,9 @@
       "mem_mib": null,
       "disk_percent": 50,
       "disk_usb": null,
-      "temp_c": 30.18,
-      "load1": 1.24,
-      "uptime_s": 42,
+      "temp_c": 30.667,
+      "load1": 1.13,
+      "uptime_s": 53,
       "pods": null
     },
     "worker03": {
@@ -48,9 +48,9 @@
       "mem_mib": null,
       "disk_percent": 67,
       "disk_usb": null,
-      "temp_c": 32.615,
-      "load1": 1.23,
-      "uptime_s": 46,
+      "temp_c": 33.102,
+      "load1": 1.04,
+      "uptime_s": 57,
       "pods": null
     }
   },
@@ -59,8 +59,8 @@
     "running": 0,
     "pending": 0
   },
-  "namespaces": 0,
-  "deployments": 0,
-  "services": 0,
+  "namespaces": 12,
+  "deployments": 18,
+  "services": 28,
   "source": "winterfell-k3s-cluster"
 }
