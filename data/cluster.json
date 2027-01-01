@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-01T16:25:17Z",
+  "timestamp": "2027-01-01T16:30:09Z",
   "collected_on": "winterfell",
   "collector_error": null,
-  "last_success": "2027-01-01T16:25:20Z",
+  "last_success": "2027-01-01T16:30:11Z",
   "nodes": [
     {
       "name": "winterfell",
@@ -28,65 +28,65 @@
     {
       "name": "worker03",
       "role": "worker",
-      "status": "Unknown",
+      "status": "True",
       "version": "v1.36.3+k3s1",
       "age": "132d"
     }
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 98,
-      "cpu_millicores": 3921,
-      "mem_percent": 38,
-      "mem_mib": 3022,
+      "cpu_percent": 9,
+      "cpu_millicores": 376,
+      "mem_percent": 55,
+      "mem_mib": 4321,
       "disk_percent": 39,
       "disk_usb": 6,
-      "temp_c": 42.842,
-      "load1": 10.07,
-      "uptime_s": 99,
+      "temp_c": 34.563,
+      "load1": 0.86,
+      "uptime_s": 390,
       "pods": 16
     },
     "worker01": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
+      "cpu_percent": 2,
+      "cpu_millicores": 110,
+      "mem_percent": 52,
+      "mem_mib": 474,
       "disk_percent": 55,
       "disk_usb": null,
-      "temp_c": 36.024,
-      "load1": 1.12,
-      "uptime_s": 101,
+      "temp_c": 41.868,
+      "load1": 0.50,
+      "uptime_s": 391,
       "pods": 4
     },
     "worker02": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
-      "disk_percent": 50,
+      "cpu_percent": 1,
+      "cpu_millicores": 77,
+      "mem_percent": 48,
+      "mem_mib": 434,
+      "disk_percent": 51,
       "disk_usb": null,
-      "temp_c": 36.024,
-      "load1": 2.16,
-      "uptime_s": 102,
-      "pods": 2
+      "temp_c": 43.816,
+      "load1": 0.35,
+      "uptime_s": 392,
+      "pods": 3
     },
     "worker03": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
-      "disk_percent": 67,
+      "cpu_percent": 1,
+      "cpu_millicores": 65,
+      "mem_percent": 40,
+      "mem_mib": 753,
+      "disk_percent": 66,
       "disk_usb": null,
-      "temp_c": 36.998,
-      "load1": 0.53,
-      "uptime_s": 106,
-      "pods": 3
+      "temp_c": 45.277,
+      "load1": 0.09,
+      "uptime_s": 396,
+      "pods": 2
     }
   },
   "pods": {
-    "total": 26,
+    "total": 25,
     "running": 25,
-    "pending": 1
+    "pending": 0
   },
   "namespaces": 12,
   "deployments": 18,
