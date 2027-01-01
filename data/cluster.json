@@ -1,21 +1,50 @@
 {
-  "timestamp": "2027-01-01T16:24:31Z",
+  "timestamp": "2027-01-01T16:25:17Z",
   "collected_on": "winterfell",
-  "collector_error": "kubectl could not reach the Kubernetes API (no node data)",
-  "last_success": "2026-12-31T22:45:08Z",
-  "nodes": [],
+  "collector_error": null,
+  "last_success": "2027-01-01T16:25:20Z",
+  "nodes": [
+    {
+      "name": "winterfell",
+      "role": "control-plane",
+      "status": "True",
+      "version": "v1.36.3+k3s1",
+      "age": "185d"
+    },
+    {
+      "name": "worker01",
+      "role": "worker",
+      "status": "True",
+      "version": "v1.36.2+k3s1",
+      "age": "164d"
+    },
+    {
+      "name": "worker02",
+      "role": "worker",
+      "status": "True",
+      "version": "v1.36.3+k3s1",
+      "age": "131d"
+    },
+    {
+      "name": "worker03",
+      "role": "worker",
+      "status": "Unknown",
+      "version": "v1.36.3+k3s1",
+      "age": "132d"
+    }
+  ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": null,
-      "cpu_millicores": null,
-      "mem_percent": null,
-      "mem_mib": null,
+      "cpu_percent": 98,
+      "cpu_millicores": 3921,
+      "mem_percent": 38,
+      "mem_mib": 3022,
       "disk_percent": 39,
       "disk_usb": 6,
-      "temp_c": 35.05,
-      "load1": 1.61,
-      "uptime_s": 51,
-      "pods": null
+      "temp_c": 42.842,
+      "load1": 10.07,
+      "uptime_s": 99,
+      "pods": 16
     },
     "worker01": {
       "cpu_percent": null,
@@ -24,10 +53,10 @@
       "mem_mib": null,
       "disk_percent": 55,
       "disk_usb": null,
-      "temp_c": 30.18,
-      "load1": 0.86,
-      "uptime_s": 53,
-      "pods": null
+      "temp_c": 36.024,
+      "load1": 1.12,
+      "uptime_s": 101,
+      "pods": 4
     },
     "worker02": {
       "cpu_percent": null,
@@ -36,10 +65,10 @@
       "mem_mib": null,
       "disk_percent": 50,
       "disk_usb": null,
-      "temp_c": 30.667,
-      "load1": 1.13,
-      "uptime_s": 53,
-      "pods": null
+      "temp_c": 36.024,
+      "load1": 2.16,
+      "uptime_s": 102,
+      "pods": 2
     },
     "worker03": {
       "cpu_percent": null,
@@ -48,16 +77,16 @@
       "mem_mib": null,
       "disk_percent": 67,
       "disk_usb": null,
-      "temp_c": 33.102,
-      "load1": 1.04,
-      "uptime_s": 57,
-      "pods": null
+      "temp_c": 36.998,
+      "load1": 0.53,
+      "uptime_s": 106,
+      "pods": 3
     }
   },
   "pods": {
-    "total": 0,
-    "running": 0,
-    "pending": 0
+    "total": 26,
+    "running": 25,
+    "pending": 1
   },
   "namespaces": 12,
   "deployments": 18,
