@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-01T19:40:29Z",
+  "timestamp": "2027-01-01T19:45:29Z",
   "collected_on": "winterfell",
   "collector_error": null,
-  "last_success": "2027-01-01T19:40:31Z",
+  "last_success": "2027-01-01T19:45:30Z",
   "nodes": [
     {
       "name": "winterfell",
@@ -30,56 +30,56 @@
       "role": "worker",
       "status": "True",
       "version": "v1.36.3+k3s1",
-      "age": "132d"
+      "age": "133d"
     }
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 10,
-      "cpu_millicores": 415,
+      "cpu_percent": 8,
+      "cpu_millicores": 343,
       "mem_percent": 56,
-      "mem_mib": 4429,
+      "mem_mib": 4399,
       "disk_percent": 40,
       "disk_usb": 6,
-      "temp_c": 36.998,
-      "load1": 0.56,
-      "uptime_s": 11810,
+      "temp_c": 37.485,
+      "load1": 0.54,
+      "uptime_s": 12109,
       "pods": 16
     },
     "worker01": {
-      "cpu_percent": 3,
-      "cpu_millicores": 124,
+      "cpu_percent": 2,
+      "cpu_millicores": 115,
       "mem_percent": 51,
       "mem_mib": 467,
       "disk_percent": 56,
       "disk_usb": null,
-      "temp_c": 52.582,
-      "load1": 0.25,
-      "uptime_s": 11811,
+      "temp_c": 54.043,
+      "load1": 0.15,
+      "uptime_s": 12111,
       "pods": 4
     },
     "worker02": {
       "cpu_percent": 2,
-      "cpu_millicores": 98,
-      "mem_percent": 41,
-      "mem_mib": 373,
+      "cpu_millicores": 87,
+      "mem_percent": 40,
+      "mem_mib": 368,
       "disk_percent": 51,
       "disk_usb": null,
       "temp_c": 59.4,
-      "load1": 0.05,
-      "uptime_s": 11812,
+      "load1": 0.19,
+      "uptime_s": 12112,
       "pods": 3
     },
     "worker03": {
       "cpu_percent": 2,
-      "cpu_millicores": 84,
+      "cpu_millicores": 90,
       "mem_percent": 40,
-      "mem_mib": 750,
+      "mem_mib": 749,
       "disk_percent": 72,
       "disk_usb": null,
-      "temp_c": 64.757,
-      "load1": 0.23,
-      "uptime_s": 11816,
+      "temp_c": 65.244,
+      "load1": 0.25,
+      "uptime_s": 12115,
       "pods": 3
     }
   },
