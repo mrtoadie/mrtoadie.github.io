@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-01T21:10:29Z",
+  "timestamp": "2027-01-01T21:15:27Z",
   "collected_on": "winterfell",
   "collector_error": null,
-  "last_success": "2027-01-01T21:10:31Z",
+  "last_success": "2027-01-01T21:15:29Z",
   "nodes": [
     {
       "name": "winterfell",
@@ -35,58 +35,58 @@
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 13,
-      "cpu_millicores": 537,
-      "mem_percent": 56,
-      "mem_mib": 4419,
+      "cpu_percent": 9,
+      "cpu_millicores": 375,
+      "mem_percent": 58,
+      "mem_mib": 4538,
       "disk_percent": 40,
       "disk_usb": 6,
-      "temp_c": 38.946,
-      "load1": 0.71,
-      "uptime_s": 17210,
+      "temp_c": 38.459,
+      "load1": 2.25,
+      "uptime_s": 17508,
       "pods": 16
     },
     "worker01": {
       "cpu_percent": 2,
-      "cpu_millicores": 102,
+      "cpu_millicores": 111,
       "mem_percent": 51,
-      "mem_mib": 465,
+      "mem_mib": 468,
       "disk_percent": 56,
       "disk_usb": null,
-      "temp_c": 53.556,
-      "load1": 0.07,
-      "uptime_s": 17222,
+      "temp_c": 53.069,
+      "load1": 0.34,
+      "uptime_s": 17509,
       "pods": 4
     },
     "worker02": {
       "cpu_percent": 3,
-      "cpu_millicores": 120,
+      "cpu_millicores": 140,
       "mem_percent": 41,
-      "mem_mib": 374,
+      "mem_mib": 377,
       "disk_percent": 51,
       "disk_usb": null,
-      "temp_c": 59.4,
-      "load1": 0.00,
-      "uptime_s": 17241,
+      "temp_c": 59.887,
+      "load1": 0.12,
+      "uptime_s": 17510,
       "pods": 3
     },
     "worker03": {
-      "cpu_percent": 7,
-      "cpu_millicores": 293,
-      "mem_percent": 43,
-      "mem_mib": 805,
+      "cpu_percent": 1,
+      "cpu_millicores": 67,
+      "mem_percent": 27,
+      "mem_mib": 515,
       "disk_percent": 72,
       "disk_usb": null,
-      "temp_c": 64.27,
-      "load1": 0.13,
-      "uptime_s": 17244,
-      "pods": 3
+      "temp_c": 63.296,
+      "load1": 0.02,
+      "uptime_s": 17514,
+      "pods": 2
     }
   },
   "pods": {
     "total": 26,
-    "running": 26,
-    "pending": 0
+    "running": 25,
+    "pending": 1
   },
   "namespaces": 13,
   "deployments": 19,
