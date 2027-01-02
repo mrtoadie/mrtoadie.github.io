@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-02T18:20:29Z",
+  "timestamp": "2027-01-02T18:25:36Z",
   "collected_on": "winterfell",
   "collector_error": null,
-  "last_success": "2027-01-02T18:20:30Z",
+  "last_success": "2027-01-02T18:25:37Z",
   "nodes": [
     {
       "name": "winterfell",
@@ -21,7 +21,7 @@
     {
       "name": "worker02",
       "role": "worker",
-      "status": "True",
+      "status": "Unknown",
       "version": "v1.36.3+k3s1",
       "age": "132d"
     },
@@ -35,34 +35,34 @@
   ],
   "resource_usage": {
     "winterfell": {
-      "cpu_percent": 13,
-      "cpu_millicores": 534,
-      "mem_percent": 47,
-      "mem_mib": 3729,
+      "cpu_percent": 8,
+      "cpu_millicores": 323,
+      "mem_percent": 54,
+      "mem_mib": 4227,
       "disk_percent": 40,
       "disk_usb": 7,
-      "temp_c": 36.024,
-      "load1": 0.40,
-      "uptime_s": 16342,
-      "pods": 16
+      "temp_c": 36.511,
+      "load1": 0.48,
+      "uptime_s": 16649,
+      "pods": 17
     },
     "worker01": {
       "cpu_percent": 2,
-      "cpu_millicores": 112,
+      "cpu_millicores": 91,
       "mem_percent": 54,
       "mem_mib": 494,
       "disk_percent": 56,
       "disk_usb": null,
-      "temp_c": 48.199,
-      "load1": 0.06,
-      "uptime_s": 16344,
+      "temp_c": 48.686,
+      "load1": 0.14,
+      "uptime_s": 16651,
       "pods": 4
     },
     "worker02": {
-      "cpu_percent": 2,
-      "cpu_millicores": 95,
-      "mem_percent": 48,
-      "mem_mib": 435,
+      "cpu_percent": null,
+      "cpu_millicores": null,
+      "mem_percent": null,
+      "mem_mib": null,
       "disk_percent": null,
       "disk_usb": null,
       "temp_c": null,
@@ -72,24 +72,24 @@
     },
     "worker03": {
       "cpu_percent": 1,
-      "cpu_millicores": 61,
+      "cpu_millicores": 74,
       "mem_percent": 41,
-      "mem_mib": 767,
+      "mem_mib": 768,
       "disk_percent": 72,
       "disk_usb": null,
-      "temp_c": 57.452,
-      "load1": 0.06,
-      "uptime_s": 16357,
+      "temp_c": 56.478,
+      "load1": 0.13,
+      "uptime_s": 16663,
       "pods": 2
     }
   },
   "pods": {
-    "total": 25,
-    "running": 25,
+    "total": 26,
+    "running": 26,
     "pending": 0
   },
-  "namespaces": 12,
-  "deployments": 18,
-  "services": 28,
+  "namespaces": 13,
+  "deployments": 19,
+  "services": 29,
   "source": "winterfell-k3s-cluster"
 }
